@@ -1,0 +1,7 @@
+title: 'Handle missing links in Gitter messages'
+category: fixed
+issue: 1027
+notes: >
+    Gitter messages with missing or unrelated links no longer stop
+    enrichment. Issue and pull request links are matched to the
+    referenced repository and number instead of their order in the message.

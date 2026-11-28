@@ -160,16 +160,29 @@ class GitterEnrich(Enrich):
     def extract_issues(self, issue_pr, html_text):
         """Enrich issues or PRs mentioned in the message"""
 
-        links_found = self.HTML_LINK_REGEX.findall(html_text)
-        for i, entity in enumerate(issue_pr):
-            if 'repo' in entity.keys() and links_found:
-                if links_found[i].split('/')[-2] == 'issues':
-                    entity['is_issue'] = entity['repo'] + ' #' + entity['number']
-                elif links_found[i].split('/')[-2] == 'pull':
-                    entity['is_pull'] = entity['repo'] + ' #' + entity['number']
-                else:
-                    continue
-                entity['url'] = links_found[i]
+        links = {}
+        for link in self.HTML_LINK_REGEX.findall(html_text):
+            try:
+                parsed = urlparse(link)
+            except ValueError:
+                continue
+            parts = parsed.path.strip('/').split('/')
+            if (parsed.hostname != 'github.com' or len(parts) != 4
+                    or parts[2] not in ('issues', 'pull') or not parts[3].isdigit()):
+                continue
+            key = ('/'.join(parts[:2]).lower(), parts[3])
+            links.setdefault(key, (parts[2], link))
+
+        for entity in issue_pr:
+            if 'repo' not in entity or 'number' not in entity:
+                continue
+            key = (entity['repo'].lower(), str(entity['number']))
+            if key not in links:
+                continue
+            kind, link = links[key]
+            field = 'is_issue' if kind == 'issues' else 'is_pull'
+            entity[field] = entity['repo'] + ' #' + str(entity['number'])
+            entity['url'] = link
 
     def extract_mentions(self, mentioned):
         """Enrich users mentioned in the message"""
