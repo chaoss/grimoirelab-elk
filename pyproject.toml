@@ -37,7 +37,7 @@ p2o = 'utils.p2o:main'
 gelk_mapping = 'utils.gelk_mapping:main'
 
 [tool.poetry.dependencies]
-python = "^3.10"
+python = "^3.11"
 
 opensearch-py = "^3.0.0"
 requests = "^2.7.0"
