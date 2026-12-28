@@ -1,6 +1,6 @@
 ---
 title: Drop Python 3.10 support
-category: removed
+category: dependency
 author: Santiago Dueñas <sduenas@grimoirelab.org>
 issue: null
 notes: >
