@@ -1,0 +1,12 @@
+---
+title: Keyword mapping for new fields in areas of code
+category: fixed
+author: Tanmay Baranwal <baranwaltanmay16@gmail.com>
+issue: 1185
+notes: >
+  The areas of code index was created without the dynamic templates
+  used by the other enriched indexes, so string fields that aren't
+  in its mapping, like the custom metadata (`cm_*`) of the projects,
+  were mapped as `text` and couldn't be used in aggregations or
+  visualizations. They are now mapped as `keyword`, as in the `git`
+  index.
